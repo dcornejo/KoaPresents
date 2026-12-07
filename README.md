@@ -7,6 +7,8 @@ SPDX-License-Identifier: Apache-2.0
 
 KoaPresents is a self-hosted operator console for running a live slide show from one browser while audience and stage displays follow on their own browsers. It ships with a sample rundown so you can try the full workflow immediately.
 
+Read the [KoaPresents User Guide](USER-GUIDE.md) for administrator, creator, and operator workflows.
+
 ## Run locally
 
 Install Node.js 24.12 or newer and open a terminal in this directory.
