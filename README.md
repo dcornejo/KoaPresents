@@ -9,6 +9,14 @@ KoaPresents is a self-hosted operator console for running a live slide show from
 
 Read the [KoaPresents User Guide](USER-GUIDE.md) for administrator, creator, and operator workflows.
 
+## Help wanted
+
+Right now, I'd especially appreciate a review of [USER-GUIDE.md](USER-GUIDE.md). Please try the documented features and flag anything missing, unclear, or different from what the software actually does. I gladly welcome [issues](https://github.com/dcornejo/KoaPresents/issues) and [pull requests](https://github.com/dcornejo/KoaPresents/pulls).
+
+KoaPresents is very early, unproven software. Use it at your own risk.
+
+KoaPresents runs in a browser today. It's still unclear whether a web application can meet the project's live video needs. Some or all of the project may eventually become a native application. Code that produces a binary will be written in Rust.
+
 ## Run locally
 
 Install Node.js 24.12 or newer and open a terminal in this directory.
