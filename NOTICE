@@ -1,0 +1,15 @@
+KoaPresents
+Copyright 2026 David Cornejo
+
+SPDX-FileCopyrightText: 2026 David Cornejo
+SPDX-License-Identifier: Apache-2.0
+
+Coding by ChatGPT
+Prompted by David Cornejo
+
+DM Sans, Source Serif 4, and IBM Plex Mono retain their original
+copyright and license notices in the font-licenses directory of the
+web build, and in public/font-licenses in the source project.
+
+The web build also includes React, React DOM, Scheduler, Lucide React,
+and Zod. Their licenses are in the third-party-licenses directory.

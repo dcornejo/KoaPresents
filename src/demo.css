@@ -1,0 +1,32 @@
+/*!
+ * SPDX-FileCopyrightText: 2026 David Cornejo
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+.demo-page { min-height: 100dvh; background: #14171e; }
+.demo-shell { width: min(1240px, 100%); margin: 0 auto; padding: 28px 22px 35px; }
+.demo-title { margin-bottom: 20px; }
+.demo-title p, .demo-inspector p { color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 8px; }
+.demo-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 266px); align-items: start; gap: 14px; }
+.demo-player, .demo-inspector { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.demo-transport { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 10px; }
+.demo-inspector { padding: 15px; }
+.demo-inspector h2 { font-size: 17px; }
+.demo-inspector h3 { font-size: 13px; margin: 15px 0 7px; display: flex; align-items: center; gap: 6px; }
+.demo-inspector h3 svg { color: var(--accent); }
+.demo-features, .demo-layer-list { list-style: none; padding: 0; margin: 0; }
+.demo-features { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.demo-features li { background: #25283a; color: #d8d0ff; border-radius: 4px; padding: 4px 7px; font-size: 11px; }
+.demo-layer-list { display: grid; gap: 3px; }
+.demo-layer-list button { width: 100%; min-height: 29px; justify-content: flex-start; font-size: 12px; }
+.demo-layer-list button[aria-pressed=false] { color: var(--muted); background: #171a23; }
+.demo-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; width: min(100%, 530px); }
+.demo-examples > button { min-width: 0; display: block; padding: 3px; text-align: left; overflow: hidden; }
+.demo-examples > button[aria-pressed=true] { border-color: var(--accent); }
+.demo-examples .artwork { border-radius: 4px; pointer-events: none; }
+.demo-examples > button > span { display: block; padding: 4px; font-size: 12px; }
+@media (max-width: 720px) {
+  .demo-shell { padding: 20px 12px; }
+  .demo-workspace { grid-template-columns: 1fr; }
+  .demo-examples { width: 100%; }
+}

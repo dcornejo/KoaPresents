@@ -1,0 +1,152 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 David Cornejo
+SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171922">
+  <title>KoaPresents User Guide</title>
+  <link href="/guide.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip" href="#guide">Skip to guide</a>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="/operator">KoaPresents</a>
+      <a href="/operator">Operator console</a>
+    </div>
+  </header>
+  <main id="guide">
+    <h1>KoaPresents User Guide</h1>
+    <p class="intro">Preliminary guide for the people who set up accounts, create presentations, and run a show. One person can fill several roles using the same account.</p>
+
+    <nav aria-label="Guide sections">
+      <a href="#admin">Administrators</a>
+      <a href="#creating">Creators</a>
+      <a href="#operating">Operators</a>
+    </nav>
+
+    <section id="admin" aria-labelledby="admin-title">
+      <h2 id="admin-title">Administrators</h2>
+      <p>The <strong>Admin</strong> permission gives access to <a href="/users">User Management</a>. Assign <strong>Edit</strong> for slide and playlist work and <strong>Run</strong> for live controls. Permissions can be combined. An account with Admin alone can manage users from User Management.</p>
+      <h3>Set up the server and accounts</h3>
+      <ol>
+        <li>For a new installation, build the application and run <code>npm run create-admin -- admin</code> in the KoaPresents project directory. Choose a password when prompted. The first account gets Admin, Edit, and Run. Start the server with <code>npm start</code>.</li>
+        <li>Open <strong>User Management</strong>, choose <strong>Add user</strong>, enter a username and initial password, and select their permissions. New passwords must be at least 12 characters.</li>
+        <li>Use an account's <strong>Edit</strong> button to change permissions, reset its password, or disable it. Keep at least one active administrator. Disabling an account or resetting its password ends its existing sessions.</li>
+        <li>Give your team the address of the server. The default address, <code>http://127.0.0.1:4173</code>, works on the server computer. Use its configured HTTPS address on other devices. Allow WebSocket traffic through the reverse proxy for live updates and video signaling.</li>
+      </ol>
+      <h3>Manage access and backups</h3>
+      <p>Local, Remote program, Stage, and Video inputs require <strong>Run</strong>. The ordinary Audience display is open to anyone who can reach the server, so use it only for material you are ready to share. Stage includes speaker notes.</p>
+      <p>Use a <code>.koaprod</code> file to move production content between servers. For a full server backup including accounts, stop the server and copy the complete data directory, including any SQLite sidecar files. Keep the backup in a location only administrators can access.</p>
+    </section>
+
+    <section id="creating" aria-labelledby="creating-title">
+      <h2 id="creating-title">Creators</h2>
+      <p>Use an account with <strong>Edit</strong> permission to create presentations, build a playlist, manage media and fonts, and download a production. Add <strong>Run</strong> permission if you will also rehearse on the live outputs.</p>
+      <ul class="section-links" aria-label="Creator topics">
+        <li><a href="#creator-rundown">Presentations and playlists</a></li>
+        <li><a href="#creator-layers">Slide layers</a></li>
+        <li><a href="#creator-layout">Layout and arrangement</a></li>
+        <li><a href="#creator-media">Media and fonts</a></li>
+        <li><a href="#creator-motion">Motion and speaker notes</a></li>
+        <li><a href="#creator-handoff">Output design and handoff</a></li>
+        <li><a href="#creator-roadmap">Planned features</a></li>
+      </ul>
+
+      <h3 id="creator-rundown">Create a presentation and build the rundown</h3>
+      <p>A <strong>presentation</strong> holds slides in order. A <strong>playlist</strong> is an ordered rundown of presentations. The same presentation can appear in several playlists. An edit to a shared presentation shows up in every playlist that uses it.</p>
+      <ol>
+        <li>In the <a href="/operator">operator console</a>, choose the plus button beside <strong>Presentations</strong>, name the presentation, and save it.</li>
+        <li>Choose <strong>Add slide</strong>. Enter a <strong>Slide name</strong> that makes the cue easy to find, such as “Chorus 2” or “Offering announcement.” Add a text layer for any words the audience should see.</li>
+        <li>Build the slide using the layer tools, then select <strong>Save slide</strong>. Use the pencil on a thumbnail to reopen the slide. Use <strong>Edit presentation</strong> to rename the presentation or move its slides up or down.</li>
+        <li>Choose the plus button beside <strong>Playlists</strong>. In the playlist editor, use <strong>Add presentation</strong>, then use the arrows to set the order. Use the remove button to take a presentation out of this rundown. It stays in the presentation library. Choose <strong>Save playlist</strong> when the running order is ready.</li>
+      </ol>
+
+      <h3 id="creator-layers">Choose the right slide layers</h3>
+      <p>Each slide is a 16:9 canvas. A layer is a resizable box that holds one kind of content. Use <strong>Add … layer</strong> in the slide editor, then select the layer to open its settings.</p>
+      <dl class="guide-features">
+        <dt>Text</dt>
+        <dd>Enter the visible copy in <strong>Layer text</strong>. Choose a font, size, color, alignment, and line spacing. Bold, italic, and underline apply to the whole box. For bullets or numbering, put each item on a separate line and choose a <strong>List style</strong>. Use separate boxes when different passages need different formatting.</dd>
+        <dt>Image</dt>
+        <dd>Choose a <strong>Layer image</strong> from the library or upload one there in the editor. <strong>Contain</strong> shows the whole image inside the box. <strong>Cover</strong> fills the box and can crop the edges. Use <strong>Image description</strong> to describe meaningful graphics.</dd>
+        <dt>Video</dt>
+        <dd>Choose an uploaded or linked item from <strong>Layer video</strong>, or upload a file from the editor. The clip starts muted when the slide is taken live. Use <strong>Loop video</strong> for repeating footage and choose <strong>Contain</strong> or <strong>Cover</strong> for the frame.</dd>
+        <dt>Fill and shape</dt>
+        <dd>A fill is a solid color or two-color gradient. For a gradient, set the start color, end color, and angle. Use <strong>Fit slide</strong> and move the fill behind the other layers to make a backdrop. Shape layers add rectangles, rounded rectangles, ellipses, triangles, diamonds, arrows, or lines. Rectangles, rounded rectangles, and ellipses can also have an outline.</dd>
+        <dt>Table</dt>
+        <dd>Edit the cells directly and use <strong>Add row</strong> or <strong>Add column</strong>. You can also open <strong>Paste tab-separated cells</strong> and paste a range copied from a spreadsheet. Turn on <strong>Header row</strong> for column labels and choose its color. A table supports up to 12 rows and 8 columns.</dd>
+        <dt>Chart</dt>
+        <dd>Use one label and numeric value per line, for example <code>Attendance, 42</code>. A tab can also separate the label and value. KoaPresents draws a horizontal bar chart with a zero baseline. Negative values extend to the left. Choose the bar color in the layer settings.</dd>
+      </dl>
+
+      <h3 id="creator-layout">Lay out and arrange objects</h3>
+      <ol>
+        <li>Start blank or choose <strong>Starter layout</strong> for a cover, two columns, or image and text. A layout inserts ordinary editable layers. Applying one to a populated slide replaces its layers after confirmation.</li>
+        <li>Select a layer on the canvas or by name in the layer list. Drag to move it, and drag the lower-right handle to resize it. Enter <strong>Left</strong>, <strong>Top</strong>, <strong>Width</strong>, or <strong>Height</strong> as slide percentages when you need an exact position.</li>
+        <li>Use <strong>Align to slide</strong> to position an object against an edge or centerline. Use <strong>Rotation</strong> to turn it and <strong>Duplicate layer</strong> to copy its content and settings.</li>
+        <li>The top item in the layer list is in front. Use the arrows to change the stack. Lower <strong>Opacity</strong> for translucent artwork or use the eye button to hide a layer while keeping it editable. If you change a layer's <strong>Content type</strong>, the box keeps its geometry and the old content is replaced.</li>
+      </ol>
+
+      <h3 id="creator-media">Prepare media and fonts</h3>
+      <p>Open <a href="/library">Libraries</a> to prepare assets before editing. The <strong>Media</strong> tab lets you search and filter the shared library. <strong>Upload media</strong> accepts JPEG, PNG, GIF, WebP, MP4, and WebM files up to 64 MiB each. Items can be reused across slides. The operator can also cue media independently of a slide, or use an image as a live background.</p>
+      <p>Use <strong>Add video link</strong> for a direct HTTPS MP4 or WebM URL, a YouTube video, or a Vimeo video. Name the item as it should appear in the media picker, save it, and preview it. Playback depends on the source remaining reachable and, for hosted players, on the provider's embed and autoplay settings. Use an uploaded file for offline playback.</p>
+      <p>Open the <strong>Fonts</strong> tab to preview the built-in and imported fonts using your own sample text. Choose <strong>Browse Google Fonts</strong>, find a family, then enter its exact name and select <strong>Import font</strong>. The server needs internet access for the import. Once saved, the font appears in the slide editor's <strong>Font</strong> menu and is served locally.</p>
+
+      <h3 id="creator-motion">Set timing and write speaker notes</h3>
+      <dl class="guide-features">
+        <dt>Slide transition</dt>
+        <dd>In <strong>Transition into this slide</strong>, select Cut, Fade, Push left, or Push right. The setting belongs to the incoming slide. A saved slide uses a 300 ms fade by default. Set a timed transition between 100 and 3000 ms. The first cue onto an empty output appears immediately.</dd>
+        <dt>Object entrance</dt>
+        <dd>Select a layer and open <strong>On cue</strong>. Choose Fade in or Rise in, then set the delay and duration in milliseconds. The delay starts when the slide goes live. For example, use a 500 ms delay to bring in a caption after a headline. Object motion and the slide transition can overlap.</dd>
+        <dt>Speaker notes</dt>
+        <dd>Use the <strong>Speaker notes</strong> field for instructions such as “Wait for the leader to finish the verse.” The protected Stage view shows current and upcoming slide text and current notes. The audience artwork shows the slide's visible layers.</dd>
+      </dl>
+
+      <h3 id="creator-handoff">Design for Local and Remote and hand off the production</h3>
+      <p>For song lyrics, place words in their own text layer. Put any full-slide color or artwork in separate layers. That lets the operator show the complete slide on <strong>Local</strong> and choose <strong>Text layers only</strong> on <strong>Remote program</strong> to show lyrics over a live camera. Confirm the text is legible over the expected video and that independently cued media or background layers are out of the way.</p>
+      <p>Review the layout in the editor and use the <a href="/demo">slide demos</a> to see example transitions, entrances, and layer visibility. Rehearse with the operator on the actual displays, especially for linked video and motion. Saving a slide that is already live preserves the on-air version until the operator takes it again.</p>
+      <p>In <a href="/production">Production</a>, choose <strong>Download production</strong>. The <code>.koaprod</code> file carries presentations, playlists, uploaded files, imported fonts, and output-layer settings. Linked clips travel as URLs, and the operator reconnects live cameras and sets their routes at the venue. Restoring requires <strong>Edit</strong> and <strong>Run</strong>, replaces the destination show content, and clears the live outputs, so restore before rehearsal.</p>
+
+      <h3 id="creator-roadmap">Features on the roadmap</h3>
+      <p>These are design directions for future releases. The workflows above are available today.</p>
+      <dl class="guide-features">
+        <dt>PowerPoint import and reusable templates</dt>
+        <dd>Import would bring existing decks into the editor. Templates would help a team reuse a consistent design across productions. Today, rebuild needed slides with editable layers or use a starter layout for a new slide.</dd>
+        <dt>Output presets, timers, and macros</dt>
+        <dd>Output presets would recall commonly used layer combinations. Timers would support countdown cues. Macros would run several show actions together. Today, the operator sets the Local and Remote layers individually, and Stage offers a clock.</dd>
+        <dt>Professional video, automation, and broadcast</dt>
+        <dd>The roadmap includes NDI and SDI for video equipment, MIDI and OSC for external controllers, and expanded audio mixing, streaming, and recording. The current video workflow uses browser camera or window capture, with meeting audio handled in Zoom or the venue system.</dd>
+      </dl>
+    </section>
+
+    <section id="operating" aria-labelledby="operating-title">
+      <h2 id="operating-title">Operators</h2>
+      <p>The <strong>Run</strong> permission lets you take cues live, route video, and open the protected outputs.</p>
+      <h3>Set up and rehearse</h3>
+      <ol>
+        <li>Open <a href="/local">Local</a> on the venue display, <a href="/remote">Remote program</a> on the computer sending the meeting feed, and <a href="/stage">Stage</a> where presenters can see their notes. Use the fullscreen control or your browser's fullscreen shortcut.</li>
+        <li>Open <a href="/inputs">Video inputs</a> and give each source a recognizable name. Choose <strong>Add camera</strong> for a camera or <strong>Share window or screen</strong> to capture a window such as a pinned Zoom participant. Keep this page open. Capture requires localhost or HTTPS.</li>
+        <li>In the console, use <strong>Program mixes</strong> to choose a video source and slide overlay for Local and Remote independently. Check each output in the console preview and on its actual display.</li>
+        <li>For Zoom, share the Remote program window or send it through OBS Virtual Camera. Keep microphones and meeting audio in Zoom or the venue audio system. Check the results with a remote participant before the show.</li>
+      </ol>
+      <h3>Take lyrics live over the song leader</h3>
+      <ol>
+        <li>For <strong>Local</strong>, select <strong>No live video</strong> and <strong>All slide layers</strong>. For <strong>Remote program</strong>, select the song leader camera and <strong>Text layers only</strong>.</li>
+        <li>If a separately cued background or media item covers the camera, turn off that layer for Remote. The slide text remains over the video.</li>
+        <li>Take a lyrics slide. Both outputs follow that cue. To show a wide shot on Local, select the wide camera there and choose <strong>Hide slides</strong>. Remote keeps its own source and overlay.</li>
+      </ol>
+      <h3>Run cues and recover</h3>
+      <ul>
+        <li>Select a playlist, then click the first slide thumbnail to take it live. <strong>Previous</strong> and <strong>Next</strong> follow the live rundown. Clicking the playlist by itself browses its contents.</li>
+        <li>Use <strong>Live layers</strong> to clear an overlay or media item independently. <strong>Blackout</strong> takes the visual program outputs to black. The Stage confidence view stays available.</li>
+        <li>If a camera disappears, check the capture tab and connection. Select <strong>No live video</strong> or an alternate source while it is unavailable. Captured inputs are video-only.</li>
+        <li>Restore a production before going live. Restore requires both <strong>Edit</strong> and <strong>Run</strong>, replaces the current show content, and clears the live outputs. The destination server keeps its accounts. Download a copy of the current production first if you need it.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/*!
+ * SPDX-FileCopyrightText: 2026 David Cornejo
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+:root { color-scheme: dark; font: 16px/1.65 system-ui, sans-serif; background: #14171e; color: #eceef5; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #c6b8ff; text-underline-offset: .17em; }
+a:focus-visible { outline: 2px solid #d5c9ff; outline-offset: 4px; }
+.skip { position: absolute; left: 1rem; top: -5rem; }
+.skip:focus { top: .5rem; background: #171922; }
+header { background: #191c25; border-bottom: 1px solid #303548; }
+.header-inner, main { max-width: 780px; margin: auto; padding: 0 1.25rem; }
+.header-inner { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { color: #f3efff; font-weight: 750; text-decoration: none; }
+main { padding-top: 2.5rem; padding-bottom: 4rem; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { margin: 0; font-size: clamp(2.15rem, 6vw, 3.1rem); letter-spacing: -.045em; }
+h2 { font-size: 1.75rem; margin: 0; }
+h3 { font-size: 1.15rem; margin: 1.5rem 0 0; }
+.intro { color: #bbc2d4; max-width: 62ch; }
+nav { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.5rem 0; }
+nav a { display: inline-block; border: 1px solid #474260; border-radius: .4rem; padding: .3rem .7rem; background: #242038; }
+section { margin-top: 2.25rem; padding-top: 1.4rem; border-top: 1px solid #34394a; scroll-margin-top: 1rem; }
+li + li { margin-top: .45rem; }
+code { overflow-wrap: anywhere; }
+@media print {
+  :root { color-scheme: light; background: #fff; color: #111; }
+  header, nav, .skip { display: none; }
+  main { max-width: none; padding: 0; }
+  .intro, a { color: #222; }
+  h2, h3 { break-after: avoid; }
+}
+.section-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: 0; list-style: none; }
+.section-links li + li { margin: 0; }
+.guide-features { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid #474260; }
+.guide-features dt { font-weight: 700; }
+.guide-features dd { margin: .2rem 0 .9rem; }
+.guide-features dd:last-child { margin-bottom: 0; }
+h3[id] { scroll-margin-top: 1rem; }
